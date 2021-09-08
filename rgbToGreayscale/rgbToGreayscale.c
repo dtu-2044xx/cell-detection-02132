@@ -13,7 +13,4 @@ void rgbToGreayscale(unsigned char input_image[BMP_WIDTH][BMP_WIDTH][BMP_CHANNEL
             }
         }
     }
-
-
-
 }
