@@ -1,14 +1,24 @@
 #include <stdio.h>
 
 #include "rgbToGreayscale/rgbToGreayscale.h"
-#include "binaryThres/binaryThres.h"
+/*#include "binaryThres/binaryThres.h"
 #include "detectCells/detectCells.h"
 #include "erodeImage/erodeImage.h"
-#include "generateOutput/generateOutput.h"
+#include "generateOutput/generateOutput.h"*/
 #include "readWriteBmp/cbmp.h"
 
-void main() {
+//Declaring the array to store the image (unsigned char = unsigned 8 bit)
+unsigned char input_image[BMP_WIDTH][BMP_HEIGTH][BMP_CHANNELS];
 
-    // call the other functions
+unsigned char greayscale_image[BMP_WIDTH][BMP_HEIGTH][BMP_CHANNELS];
+
+void main(int argc, char** argv) {
+
+    //Load image from file
+    read_bitmap(argv[1], input_image);
+
+    rgbToGreayscale(input_image, greayscale_image);
+
+    write_bitmap(greayscale_image, argv[2]);
 
 }
