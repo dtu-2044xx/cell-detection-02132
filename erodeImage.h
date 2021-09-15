@@ -1,1 +1,3 @@
-void erodeImage(unsigned char binaryThres[950][950], unsigned char greayscale[950][950]);
+#include "cbmp.h"
+
+char erodeImage(unsigned char binaryThres[BMP_HEIGTH][BMP_WIDTH], unsigned char eroded[BMP_HEIGTH][BMP_WIDTH]);

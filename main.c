@@ -16,6 +16,8 @@ unsigned char binaryThres[BMP_WIDTH][BMP_HEIGTH];
 
 unsigned char erodedImage[BMP_WIDTH][BMP_HEIGTH];
 
+unsigned char cellsRemoved[BMP_WIDTH][BMP_HEIGTH];
+
 unsigned char output_image[BMP_WIDTH][BMP_HEIGTH][BMP_CHANNELS];
 
 void main(int argc, char** argv) {
@@ -27,8 +29,32 @@ void main(int argc, char** argv) {
 
     binaryThresF(binaryThres, greayscale_image);
 
-    TwoToThree(binaryThres, output_image);
+    erodeImage(binaryThres, erodedImage);
 
-    write_bitmap(output_image, argv[2]);
+    char path[15];
+    int count=0;
+    int cellCount =0;
+
+    do {
+        count = count+1;
+        sprintf(path,"%d.bmp",count);
+        printf("%d\n", count);
+
+        cellCount += cellDetection(erodedImage, input_image);
+        TwoToThree(erodedImage, output_image);
+
+        write_bitmap(output_image, path);
+
+        for (int i=0; i<BMP_HEIGTH; i++) {
+            for (int j=0; j<BMP_WIDTH; j++) {
+                cellsRemoved[i][j] = erodedImage[i][j];
+            }
+        }
+
+    } while (erodeImage(cellsRemoved, erodedImage));
+
+
+   printf("%d", cellCount); 
+   write_bitmap(input_image, "output.bmp");
 
 }
