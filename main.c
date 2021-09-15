@@ -20,7 +20,7 @@ unsigned char cellsRemoved[BMP_WIDTH][BMP_HEIGTH];
 
 unsigned char output_image[BMP_WIDTH][BMP_HEIGTH][BMP_CHANNELS];
 
-void main(int argc, char** argv) {
+int main(int argc, char** argv) {
 
     //Load image from file
     read_bitmap(argv[1], input_image);
@@ -43,7 +43,7 @@ void main(int argc, char** argv) {
         cellCount += cellDetection(erodedImage, input_image);
         TwoToThree(erodedImage, output_image);
 
-        write_bitmap(output_image, path);
+        //write_bitmap(output_image, path);
 
         for (int i=0; i<BMP_HEIGTH; i++) {
             for (int j=0; j<BMP_WIDTH; j++) {
@@ -57,4 +57,5 @@ void main(int argc, char** argv) {
    printf("%d", cellCount); 
    write_bitmap(input_image, "output.bmp");
 
+    return 0;
 }
