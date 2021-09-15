@@ -1,0 +1,1 @@
+void rgbToGreayscale(unsigned char input_image[950][950][3], unsigned char greayscale[950][950]);
