@@ -17,7 +17,7 @@ char erodeImage(unsigned char binaryThres[BMP_HEIGTH][BMP_WIDTH], unsigned char 
                 (
                     (i > 0   && binaryThres[i-1][j] == 0)     ||
                     (i < 949 && binaryThres[i+1][j] == 0)     ||
-                    (j < 0   && binaryThres[i][j-1] == 0)     ||
+                    (j > 0   && binaryThres[i][j-1] == 0)     ||
                     (j < 949 && binaryThres[i][j+1] == 0)    
                 )    
                 {
