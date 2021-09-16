@@ -43,7 +43,7 @@ int main(int argc, char** argv) {
         cellCount += cellDetection(erodedImage, input_image);
         TwoToThree(erodedImage, output_image);
 
-        //write_bitmap(output_image, path);
+        write_bitmap(output_image, path);
 
         for (int i=0; i<BMP_HEIGTH; i++) {
             for (int j=0; j<BMP_WIDTH; j++) {
