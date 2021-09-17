@@ -4,7 +4,6 @@
 char erodeImage(unsigned char binaryThres[BMP_HEIGTH][BMP_WIDTH], unsigned char eroded[BMP_HEIGTH][BMP_WIDTH]) {
 
     char erosionHappened = 0;
-    char isblack;    
 
     for (int i=0; i<BMP_HEIGTH; i++) {
         for (int j=0; j<BMP_WIDTH; j++) {
@@ -25,12 +24,9 @@ char erodeImage(unsigned char binaryThres[BMP_HEIGTH][BMP_WIDTH], unsigned char 
                     erosionHappened = 1;
                 }
 
-
             }
-
         }
     }
 
     return erosionHappened;
-
 }

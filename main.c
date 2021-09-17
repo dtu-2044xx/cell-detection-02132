@@ -38,12 +38,20 @@ int main(int argc, char** argv) {
     do {
         count = count+1;
         sprintf(path,"%d.bmp",count);
-        printf("%d\n", count);
+        printf("%d", count);
 
-        cellCount += cellDetection(erodedImage, input_image);
+        /*
         TwoToThree(erodedImage, output_image);
-
+        sprintf(path, "%d-before.bmp", count-1);
         write_bitmap(output_image, path);
+        sprintf(path, "%d-later.bmp", count);
+        */
+        cellCount += cellDetection(erodedImage, input_image);
+
+
+        //TwoToThree(erodedImage, output_image);
+        //write_bitmap(output_image, path);
+        //write_bitmap(input_image, path);
 
         for (int i=0; i<BMP_HEIGTH; i++) {
             for (int j=0; j<BMP_WIDTH; j++) {
