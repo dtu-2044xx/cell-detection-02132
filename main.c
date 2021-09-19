@@ -27,8 +27,9 @@ int main(int argc, char** argv) {
 
     rgbToGreayscale(input_image, greayscale_image);
 
-    binaryThresF(binaryThres, greayscale_image);
+    binaryThresF(greayscale_image, binaryThres);
 
+    
     erodeImage(binaryThres, erodedImage);
 
     char path[15];
@@ -38,20 +39,9 @@ int main(int argc, char** argv) {
     do {
         count = count+1;
         sprintf(path,"%d.bmp",count);
-        printf("%d", count);
+        //printf("%d", count);
 
-        /*
-        TwoToThree(erodedImage, output_image);
-        sprintf(path, "%d-before.bmp", count-1);
-        write_bitmap(output_image, path);
-        sprintf(path, "%d-later.bmp", count);
-        */
         cellCount += cellDetection(erodedImage, input_image);
-
-
-        //TwoToThree(erodedImage, output_image);
-        //write_bitmap(output_image, path);
-        //write_bitmap(input_image, path);
 
         for (int i=0; i<BMP_HEIGTH; i++) {
             for (int j=0; j<BMP_WIDTH; j++) {
@@ -62,8 +52,10 @@ int main(int argc, char** argv) {
     } while (erodeImage(cellsRemoved, erodedImage));
 
 
-   printf("%d", cellCount); 
-   write_bitmap(input_image, "output.bmp");
+    //printf("%d", cellCount); 
+    write_bitmap(input_image, "output.bmp");
 
+
+    printf("\ndone");
     return 0;
 }

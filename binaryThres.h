@@ -1,1 +1,1 @@
-void binaryThresF(unsigned char binaryThres[950][950], unsigned char greayscale[950][950]);
+void binaryThresF(unsigned char greayscale[950][950], unsigned char binaryThres[950][950]);

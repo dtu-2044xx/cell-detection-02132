@@ -2,7 +2,48 @@
 #include <stdio.h>
 #include "cbmp.h"
 
-void binaryThresF(unsigned char binaryThres[BMP_WIDTH][BMP_HEIGTH], unsigned char greayscale[BMP_WIDTH][BMP_HEIGTH]) {
+void binaryThresF(unsigned char greayscale[BMP_WIDTH][BMP_HEIGTH], unsigned char binaryThres[BMP_WIDTH][BMP_HEIGTH]) {
+    unsigned char test[950][120];
+	unsigned char mask = 1<<7;
+	
+    for (int i=0; i<950; i++){
+        for(int j=0; j<120; j++){
+            test[i][j] = 0;
+        }
+    }
+	
+	for (int y=0; y<950; y++){
+		for (int x=0; x<950; x++){
+			
+			if(!(x%8) && x){
+				mask = 1<<7;
+			}
+			
+			if(greayscale[y][x] > 90){
+				test[y][x/8] = mask | test[y][x/8];
+			}
+			mask>>=1;
+		}
+	}
+    
+    
+    for (int y=0; y<120; y++){
+        for(int i=0; i<1; i++){
+            for (int x=0; x<950; x+=8){
+                //printf("%x ", test[x][y]);   
+
+                
+                if(test[x][y]){
+                    printf("#"); 
+                } else{
+                    printf(" "); 
+                }
+                
+            }
+        printf("\n");
+        }
+    }
+	
 
     for (int i=0; i<950; i++) {
         for (int j=0; j<950; j++) {
@@ -10,7 +51,9 @@ void binaryThresF(unsigned char binaryThres[BMP_WIDTH][BMP_HEIGTH], unsigned cha
                     binaryThres[i][j] = 0;
                 } else {
                    binaryThres[i][j] = 255;
+                  
                 }
         }
+        //printf("\n");
     }
 }

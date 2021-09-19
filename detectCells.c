@@ -78,6 +78,6 @@ int cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned cha
         
         
     }
-    printf("\tfound %d cells\n", cellCount);
+    //printf("\tfound %d cells\n", cellCount);
     return cellCount;
 }
