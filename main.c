@@ -28,6 +28,7 @@ int main(int argc, char** argv) {
     int count=0;
     int cellCount =0;
 
+    /*
     do {
         count = count+1;
         sprintf(path,"%d.bmp",count);
@@ -42,12 +43,11 @@ int main(int argc, char** argv) {
         }
 
     } while (erodeImage(cellsRemoved, erodedImage));
-
-
-    //printf("%d", cellCount); 
+    
     write_bitmap(input_image, "output.bmp");
+    */
 
-
+    printf("%d", cellCount); 
     printf("\ndone");
     return 0;
 }
