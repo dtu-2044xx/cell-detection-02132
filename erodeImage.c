@@ -60,7 +60,7 @@ char erodeImage(unsigned char binaryThres[BMP_HEIGTH][BMP_WIDTH], unsigned char 
         }
     }
     
-    printf("%d\n", count);
-    printf("Erosion\n");
+    //printf("%d\n", count);
+    //printf("Erosion\n");
     return erosionHappened;
 }

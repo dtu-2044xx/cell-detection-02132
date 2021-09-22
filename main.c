@@ -23,10 +23,13 @@ int main(int argc, char** argv) {
     read_bitmap(argv[1], input_image);
     binaryThresF(input_image, binaryThres);
     erodeImage(binaryThres, erodedImage);
+    cellDetection(erodedImage, input_image);
 
     char path[15];
     int count=0;
     int cellCount =0;
+
+
 
     /*
     do {
@@ -43,11 +46,11 @@ int main(int argc, char** argv) {
         }
 
     } while (erodeImage(cellsRemoved, erodedImage));
-    
-    write_bitmap(input_image, "output.bmp");
     */
+    write_bitmap(input_image, "output.bmp");
+    
 
-    printf("%d", cellCount); 
+    //printf("%d", cellCount); 
     printf("\ndone");
     return 0;
 }

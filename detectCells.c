@@ -4,27 +4,21 @@
 
 int cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned char OGImage[BMP_HEIGTH][BMP_WIDTH][BMP_CHANNELS]) {
 
+    unsigned char detectSize = 14;
     unsigned char mask = 1;
     unsigned int x, y;
+    int testCount = 0;
 
-
-    unsigned char detectSize = 14;
     for (int i=0; i<BMP_HEIGTH-detectSize; i++){
         unsigned char isblack = 1;
         for (int j=0; j<BMP_WIDTH-detectSize; j++){
-
-            unsigned char clearFrame = 1;
             for (y=0; y<detectSize; (0<x && x<detectSize-1) ? y=y+detectSize-1 : y++) {
                 for (x=0; x<detectSize; (0<y && y<detectSize-1) ? x=x+detectSize-1 : x++){
-
                     
-                    //if(erodedImage[y+i][(x+j)%8] & 
                 }
             }
         }
     }
-
-    
 
     /*
     int detectSize = 14;
@@ -104,7 +98,7 @@ int cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned cha
     }
     */
 
-
+   printf("testCount is: %d\n", testCount);
     //printf("\tfound %d cells\n", cellCount);
-    return cellCount;
+    return 0;//cellCount;
 }
