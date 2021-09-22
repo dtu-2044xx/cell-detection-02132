@@ -38,7 +38,7 @@ int main(int argc, char** argv) {
     do {
         count = count+1;
         sprintf(path,"%d.bmp",count);
-        printf("%d\n", count);
+        printf("%d, ", count);
 
         cellCount += cellDetection(erodedImage, input_image);
         TwoToThree(erodedImage, output_image);
@@ -54,7 +54,7 @@ int main(int argc, char** argv) {
     } while (erodeImage(cellsRemoved, erodedImage));
 
 
-   printf("%d", cellCount); 
+   printf("\n%d", cellCount); 
    write_bitmap(input_image, "output.bmp");
 
     return 0;

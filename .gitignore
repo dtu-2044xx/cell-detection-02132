@@ -54,3 +54,6 @@ dkms.conf
 # Other stuff
 .vscode
 .DS_Store
+
+# Images
+*.bmp
