@@ -4,23 +4,6 @@
 
 int cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned char OGImage[BMP_HEIGTH][BMP_WIDTH][BMP_CHANNELS]) {
 
-    unsigned char detectSize = 14;
-    unsigned char mask = 1;
-    unsigned int x, y;
-    int testCount = 0;
-
-    for (int i=0; i<BMP_HEIGTH-detectSize; i++){
-        unsigned char isblack = 1;
-        for (int j=0; j<BMP_WIDTH-detectSize; j++){
-            for (y=0; y<detectSize; (0<x && x<detectSize-1) ? y=y+detectSize-1 : y++) {
-                for (x=0; x<detectSize; (0<y && y<detectSize-1) ? x=x+detectSize-1 : x++){
-                    
-                }
-            }
-        }
-    }
-
-    /*
     int detectSize = 14;
     int x = 0;
     int y = 0;
@@ -37,7 +20,7 @@ int cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned cha
             for (y=0; y<detectSize; (0<x && x<detectSize-1) ? y=y+detectSize-1 : y++){
                 for (x=0; x<detectSize; (0<y && y<detectSize-1) ? x=x+detectSize-1 : x++){
 
-                    if(erodedImage[y+i][x+j] == 255){
+                    if(erodedImage[y+i][(x+j)/8] & 1<<(7 - ((x+j)%8))){
                         x = detectSize;
                         y = detectSize;
                         clearFrame = 0;
@@ -50,17 +33,15 @@ int cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned cha
                 char cellDetected = 0;
                 for (y=1; y<detectSize-1; y++){
                     for(x=1; x<detectSize-1; x++){
-
-                        if (!cellDetected && erodedImage[y+i][x+j] == 255) {
+                        if (!cellDetected && erodedImage[y+i][(x+j)/8] & 1<<(7 - ((x+j)%8))) {
                             //printf("There is a cell at (%d, %d)\n", y+i, x+j);
-
+                            
                             for (int t=-1; t<=1; t++){
                                 for (int k=y+i-cross; k<y+i+cross; k++){
                                     if(0<=k+t && k+t<950){
                                         OGImage[k][x+j+t][0] = 255;
                                         OGImage[k][x+j+t][1] = 0;
                                         OGImage[k][x+j+t][2] = 0;
-
                                     }
                                 }
                                 
@@ -75,9 +56,10 @@ int cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned cha
                             isBlack = 0;
                             cellDetected=1;
                             cellCount++;
+                            
                         }
 
-                        erodedImage[y+i][x+j] = 0;
+                        erodedImage[y+i][(x+j)/8] = erodedImage[y+i][(x+j)/8] & ~(1 << (7 - ((x+j)%8)));
                     } 
                 }
 
@@ -96,9 +78,17 @@ int cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned cha
         
         
     }
+
+    /*
+    for (int i=0; i<200; i++){
+        for (int j=0; j<50; j++){
+            printf("%-2d", (erodedImage[i][j/8] & 1 << (7 - (j%8))) ? 1 : 0);
+        }
+        printf("\n");
+    }
+    printf("\n");
     */
 
-   printf("testCount is: %d\n", testCount);
-    //printf("\tfound %d cells\n", cellCount);
-    return 0;//cellCount;
+    //printf("%d\n", cellCount);
+    return cellCount;
 }
