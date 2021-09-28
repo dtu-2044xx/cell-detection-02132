@@ -5,6 +5,7 @@
 char erodeImage(unsigned char binaryThres[BMP_HEIGTH][BMP_WIDTH], unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH]) {
 
     char erosionHappened = 0;
+    unsigned int erodeCount = 0; //for test
 
     for (int i=0; i<950; i++){
         for (int j=0; j<120; j++){
@@ -16,7 +17,7 @@ char erodeImage(unsigned char binaryThres[BMP_HEIGTH][BMP_WIDTH], unsigned char 
         for (int j=0; j<BMP_WIDTH; j++) {
 
             if (binaryThres[i][j/8] & 1<<(7 - (j%8))){
-
+                erodeCount++;
                 if
                 (
                     (i > 0   && !(binaryThres[i-1][j/8]     & 1<<(7 - (j%8))))     ||
@@ -28,21 +29,13 @@ char erodeImage(unsigned char binaryThres[BMP_HEIGTH][BMP_WIDTH], unsigned char 
 
                     erodedImage[i][j/8] &= ~(1 << (7 - (j%8)));
                     erosionHappened = 1;
+
                 }
 
             }
         }
     }
 
-
-    for (int i=0; i<200; i++){
-        for (int j=0; j<50; j++){
-            printf("%-2c", (erodedImage[i][j/8] & 1 << (7 - (j%8))) ? '#' : ',');
-        }
-        printf("\n");
-    }
-    printf("\n");
-
-
+    printf("%d", erodeCount);
     return erosionHappened;
 }

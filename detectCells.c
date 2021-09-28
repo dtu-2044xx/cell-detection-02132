@@ -9,14 +9,12 @@ int cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned cha
     int y = 0;
     int cellCount = 0;
     int cross = 20;
-    char isBlack;
-    char clearFrame;
 
     for (int i=0; i<BMP_HEIGTH-detectSize; i++){
-        isBlack = 1;
+        char isBlack = 1;
         for (int j=0 ; j<BMP_WIDTH-detectSize; j++){
 
-            clearFrame = 1;
+            char clearFrame = 1;
             for (y=0; y<detectSize; (0<x && x<detectSize-1) ? y=y+detectSize-1 : y++){
                 for (x=0; x<detectSize; (0<y && y<detectSize-1) ? x=x+detectSize-1 : x++){
 
@@ -25,7 +23,6 @@ int cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned cha
                         y = detectSize;
                         clearFrame = 0;
                     }
-
                 }
             }
 
@@ -35,7 +32,7 @@ int cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned cha
                     for(x=1; x<detectSize-1; x++){
                         if (!cellDetected && erodedImage[y+i][(x+j)/8] & 1<<(7 - ((x+j)%8))) {
                             //printf("There is a cell at (%d, %d)\n", y+i, x+j);
-
+                            isBlack=0; cellDetected=1; cellCount++;
                             for (int t=-1; t<=1; t++){
                                 for (int k=y+i-cross; k<y+i+cross; k++){
                                     if(0<=k+t && k+t<950){
@@ -53,12 +50,7 @@ int cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned cha
                                     }
                                 }
                             }
-                            isBlack = 0;
-                            cellDetected=1;
-                            cellCount++;
-
                         }
-
                         erodedImage[y+i][(x+j)/8] &= ~(1 << (7 - ((x+j)%8)));
                     }
                 }
@@ -77,5 +69,6 @@ int cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned cha
 
 
     //printf("%d\n", cellCount);
+    printf("\tfound %d cells\n", cellCount);
     return cellCount;
 }
