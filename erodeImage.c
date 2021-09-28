@@ -2,13 +2,13 @@
 #include "cbmp.h"
 #include <stdio.h>
 
-char erodeImage(unsigned char binaryThres[BMP_HEIGTH][BMP_WIDTH], unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH]) {
+char erodeImage(unsigned char binaryThres[BMP_HEIGTH][(BMP_HEIGTH/8)+1], unsigned char erodedImage[BMP_HEIGTH][(BMP_HEIGTH/8)+1]) {
 
     char erosionHappened = 0;
     unsigned int erodeCount = 0; //for test
 
     for (int i=0; i<950; i++){
-        for (int j=0; j<120; j++){
+        for (int j=0; j<(BMP_HEIGTH/8)+1; j++){
             erodedImage[i][j] = binaryThres[i][j];
         }
     }
