@@ -32,6 +32,13 @@ int main(int argc, char** argv) {
     int count=0;
     unsigned short int cellCount = 0;
 
+    // int detectSize = 14;
+    int x = 0;
+    int y = 0;
+    //int cellCount = 0;
+    // int cross = 20;
+    char isBlack;
+
     while (erodeImage(binaryThres, erodedImage)) {
 
         /*count = count+1;
@@ -40,7 +47,7 @@ int main(int argc, char** argv) {
         TwoToThree(erodedImage, output_image);
         write_bitmap(output_image, path);*/ 
 
-        cellCount += cellDetection(erodedImage, input_image);
+        cellDetection(erodedImage, input_image, &x, &y, &cellCount, &isBlack);
 
         memcpy(binaryThres, erodedImage, sizeof(erodedImage));
     }
