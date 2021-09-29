@@ -6,6 +6,7 @@
 #include "cbmp.h"
 #include "2dTo3D.h"
 #include <time.h>
+#include <string.h>
 
 clock_t start, end;
 double cpu_time_used;
@@ -40,7 +41,7 @@ start = clock();
         sprintf(path,"t%d.bmp",count);
         printf("%d", count);
         TwoToThree(erodedImage, output_image);
-        write_bitmap(output_image, path);*/
+        write_bitmap(output_image, path);*/ 
 
         /*
         TwoToThree(erodedImage, output_image);
@@ -55,11 +56,12 @@ start = clock();
         //write_bitmap(output_image, path);
         //write_bitmap(input_image, path);
 
-        for (int i=0; i<BMP_HEIGTH; i++) {
+       /* for (int i=0; i<BMP_HEIGTH; i++) {
             for (int j=0; j<BMP_WIDTH; j++) {
                 cellsRemoved[i][j] = erodedImage[i][j];
             }
-        }
+        }*/
+        memcpy(cellsRemoved, erodedImage, sizeof(erodedImage));
 
     } while (erodeImage(cellsRemoved, erodedImage));
 
