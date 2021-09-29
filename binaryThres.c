@@ -15,5 +15,18 @@ void binaryThresF(unsigned char input_image[BMP_WIDTH][BMP_HEIGTH][BMP_CHANNELS]
         }
     }
     printf("%d\n", ThresCount);
+
+    /*
+    for (int i=50; i<300; i++){
+        for (int j=0; j<1100; j++){
+            if(j==100) {j=500; printf("\t");}
+            if(j==950) {printf("\t");}
+            printf("%-2c", binaryThres[j][i/8] & 1<<(7 - (i%8)) ? ' ' : '#' );
+        }
+        printf("\n");
+    }
+    printf("\n");
+    */
+
 }
 

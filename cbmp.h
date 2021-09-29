@@ -1,7 +1,7 @@
 #ifndef CBMP_CBMP_H
 #define CBMP_CBMP_H
 
-#define BMP_WIDTH 950
+#define BMP_WIDTH  950
 #define BMP_HEIGTH 950
 #define BMP_CHANNELS 3
 

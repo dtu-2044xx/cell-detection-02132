@@ -11,13 +11,13 @@
 #define RED 2
 #define ALPHA 3
 
-#define PIXEL_ARRAY_START_BYTES 4
+#define PIXEL_ARRAY_START_BYTES  4
 #define PIXEL_ARRAY_START_OFFSET 10
 
-#define WIDTH_BYTES 4
+#define WIDTH_BYTES  4
 #define WIDTH_OFFSET 18
 
-#define HEIGHT_BYTES 4
+#define HEIGHT_BYTES  4
 #define HEIGHT_OFFSET 22
 
 #define DEPTH_BYTES 2

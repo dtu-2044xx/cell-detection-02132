@@ -26,10 +26,8 @@ char erodeImage(unsigned char binaryThres[BMP_HEIGTH][(BMP_HEIGTH/8)+1], unsigne
                     (j < 949 && !(binaryThres[i][(j+1)/8]   & 1<<(7 - ((j+1)%8))))
                 )
                 {
-
                     erodedImage[i][j/8] &= ~(1 << (7 - (j%8)));
                     erosionHappened = 1;
-
                 }
 
             }
