@@ -1,51 +1,33 @@
 #include "binaryThres.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include <math.h>
 #include "cbmp.h"
 
-// skip rgbToGreayscale function and convert during binary thres.
-    // The greyscale value gets checked twice, computing it twice seems unnecesarry
+#define maxIntensity 256
+#define totalPixels BMP_WIDTH*BMP_HEIGTH
 
-// Otsu is slower but finds some cells than the constant threshold. It doesn't count as many dublicates but can ignore obvious cells too.
+int bitAvg(int x, int y, int z) {
+    return (x+y+z)>>2;
+}
 
-// save greayscale in an array on the heap. Use malloc and free afterwards.
+void binaryThresF(unsigned char binaryThres[BMP_WIDTH][BMP_HEIGTH], unsigned char input_image[BMP_WIDTH][BMP_WIDTH][BMP_CHANNELS]) {
 
-void binaryThresF(unsigned char binaryThres[BMP_WIDTH][BMP_HEIGTH], unsigned char greayscale[BMP_WIDTH][BMP_HEIGTH]) {
-    
-/*
-    for (int i=0; i<950; i++) {
-        for (int j=0; j<950; j++) {
-                if (greayscale[i][j] <= 90) {
-                    binaryThres[i][j] = 0;
-                } else {
-                   binaryThres[i][j] = 255;
-                }
-    } 
-}*/
+    float Wb=0, Wf=0, ub=0, uf=0, var=0, maxVar=0;
+    unsigned char threshold=0;
+    unsigned long int* histogram = (unsigned long int*) calloc(256, sizeof(unsigned long int));
+    unsigned char* greayscale = (unsigned char*) malloc((950*950)*sizeof(unsigned char));
+    unsigned long int WbSum = 0, WfSum = 0, ubSum = 0, ufSum = 0;
 
-
-    double Wb=0, Wf=0, ub=0, uf=0, var=0, maxVar=0;
-    int threshold=0, maxIntensity = 256, totalPixels = BMP_WIDTH*BMP_HEIGTH;
-    unsigned short int histogram[256];
-
-    for (int i=0; i<maxIntensity; i++) {
-        histogram[i] = 0;
-    }
-
-    int control = 0;
-    int value;
+    if (greayscale == NULL) exit(0);
 
     for (int i=0; i<BMP_HEIGTH; i++) {
         for (int j=0; j<BMP_WIDTH; j++) {
-            value = greayscale[i][j];
+            greayscale[i*950+j] = bitAvg(input_image[i][j][0] , input_image[i][j][1] , input_image[i][j][2]);
+            int value = greayscale[i*950+j];
             histogram[value]++;
         }
     }
-
-    int WbSum=0;
-    int WfSum = 0;
-    int ubSum = 0;
-    int ufSum = 0;
 
     for (int i=0; i<maxIntensity; i++) {
         ufSum += i*histogram[i];
@@ -58,13 +40,13 @@ void binaryThresF(unsigned char binaryThres[BMP_WIDTH][BMP_HEIGTH], unsigned cha
 
         if (WbSum == 0 || WfSum == 0) continue;
 
-        Wb = (double) WbSum/totalPixels;
-        Wf = (double) WfSum/totalPixels;
+        Wb = (float) WbSum/totalPixels;
+        Wf = (float) WfSum/totalPixels;
 
         ubSum += t*histogram[t];
 
-        ub = (double) ubSum/WbSum;
-        uf = (double) (ufSum-ubSum)/WfSum;
+        ub = (float) ubSum/WbSum;
+        uf = (float) (ufSum-ubSum)/WfSum;
 
         var = Wb*Wf*pow((ub-uf),2);
 
@@ -74,13 +56,16 @@ void binaryThresF(unsigned char binaryThres[BMP_WIDTH][BMP_HEIGTH], unsigned cha
         }
     }
 
-     for (int i=0; i<BMP_HEIGTH; i++) {
+    free(histogram);
+
+    for (int i=0; i<BMP_HEIGTH; i++) {
         for (int j=0; j<BMP_WIDTH; j++) {
-            if (greayscale[i][j] > threshold) {
+            if (greayscale[i*950+j] > threshold) {
                 binaryThres[i][j] = 255;
             } else {
                 binaryThres[i][j] = 0;
             }
         }
     }
+    free(greayscale);
 }

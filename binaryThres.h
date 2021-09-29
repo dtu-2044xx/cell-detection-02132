@@ -1,1 +1,3 @@
-void binaryThresF(unsigned char binaryThres[950][950], unsigned char greayscale[950][950]);
+#include "cbmp.h"
+
+void binaryThresF(unsigned char binaryThres[BMP_WIDTH][BMP_HEIGTH], unsigned char input_image[BMP_WIDTH][BMP_WIDTH][BMP_CHANNELS]);

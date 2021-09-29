@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include "cbmp.h"
 
-int bitAvg(int x, int y, int z) {
+int bitAvg1(int x, int y, int z) {
     return (x+y+z)>>2;
 }
 
@@ -10,7 +10,7 @@ void rgbToGreayscale(unsigned char input_image[BMP_WIDTH][BMP_WIDTH][BMP_CHANNEL
 
     for (int i=0; i<950; i++) {
         for (int j=0; j<950; j++) {
-                greayscale[i][j] = bitAvg(input_image[i][j][0] , input_image[i][j][1] , input_image[i][j][2]);
+                greayscale[i][j] = bitAvg1(input_image[i][j][0] , input_image[i][j][1] , input_image[i][j][2]);
         }
     }
 }

@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include "rgbToGreayscale.h"
 #include "binaryThres.h"
 #include "detectCells.h"
 #include "erodeImage.h"
@@ -14,8 +13,6 @@ double cpu_time_used;
 //Declaring the array to store the image (unsigned char = unsigned 8 bit)
 unsigned char input_image[BMP_WIDTH][BMP_HEIGTH][BMP_CHANNELS];
 
-unsigned char greayscale_image[BMP_WIDTH][BMP_HEIGTH];
-
 unsigned char binaryThres[BMP_WIDTH][BMP_HEIGTH];
 
 unsigned char erodedImage[BMP_WIDTH][BMP_HEIGTH];
@@ -29,9 +26,8 @@ int main(int argc, char** argv) {
     //Load image from file
     read_bitmap(argv[1], input_image);
 start = clock();
-    rgbToGreayscale(input_image, greayscale_image);
 
-    binaryThresF(binaryThres, greayscale_image);
+    binaryThresF(binaryThres, input_image);
 
     erodeImage(binaryThres, erodedImage);
 
@@ -41,7 +37,7 @@ start = clock();
 
     do {
         /*count = count+1;
-        sprintf(path,"%d.bmp",count);
+        sprintf(path,"t%d.bmp",count);
         printf("%d", count);
         TwoToThree(erodedImage, output_image);
         write_bitmap(output_image, path);*/
