@@ -25,7 +25,7 @@ int main(int argc, char** argv) {
     //Load image from file
     read_bitmap(argv[1], input_image);
     
-    start = clock();
+    
 
     binaryThresF(binaryThres, input_image);
 
@@ -33,12 +33,12 @@ int main(int argc, char** argv) {
     int count=0;
     unsigned short int cellCount = 0;
 
-    int* x = (int*) malloc(sizeof(int));
-    int* y = (int*) malloc(sizeof(int));
-    char* isBlack = (char*) malloc(sizeof(char));
+    int x = 0;
+    int y = 0;
+    char isBlack;
 
-    char* erosionHappened = (char*) malloc(sizeof(char));
-
+    char erosionHappened;
+start = clock();
     while (erodeImage(binaryThres, erodedImage, erosionHappened)) {
 
         /*count = count+1;
@@ -51,7 +51,6 @@ int main(int argc, char** argv) {
 
         memcpy(binaryThres, erodedImage, sizeof(erodedImage));
     }
-    free(x);free(y);free(isBlack);free(erosionHappened);
 
     end = clock();
     cpu_time_used = end - start;
