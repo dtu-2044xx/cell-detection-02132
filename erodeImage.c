@@ -2,9 +2,9 @@
 #include "cbmp.h"
 #include <string.h>
 
-char erodeImage(unsigned char binaryThres[BMP_HEIGTH][BMP_WIDTH], unsigned char eroded[BMP_HEIGTH][BMP_WIDTH]) {
+char erodeImage(unsigned char binaryThres[BMP_HEIGTH][BMP_WIDTH], unsigned char eroded[BMP_HEIGTH][BMP_WIDTH], char erosionHappened) {
 
-    char erosionHappened = 0;
+    erosionHappened = 0;
 
     memcpy(eroded, binaryThres, BMP_HEIGTH*BMP_WIDTH);
 

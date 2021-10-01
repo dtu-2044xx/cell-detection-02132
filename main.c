@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "binaryThres.h"
 #include "detectCells.h"
 #include "erodeImage.h"
@@ -24,7 +25,7 @@ int main(int argc, char** argv) {
     //Load image from file
     read_bitmap(argv[1], input_image);
     
-    start = clock();
+    
 
     binaryThresF(binaryThres, input_image);
 
@@ -32,7 +33,13 @@ int main(int argc, char** argv) {
     int count=0;
     unsigned short int cellCount = 0;
 
-    while (erodeImage(binaryThres, erodedImage)) {
+    int x = 0;
+    int y = 0;
+    char isBlack;
+
+    char erosionHappened;
+start = clock();
+    while (erodeImage(binaryThres, erodedImage, erosionHappened)) {
 
         /*count = count+1;
         sprintf(path,"t%d.bmp",count);
@@ -40,7 +47,7 @@ int main(int argc, char** argv) {
         TwoToThree(erodedImage, output_image);
         write_bitmap(output_image, path);*/ 
 
-        cellCount += cellDetection(erodedImage, input_image);
+        cellDetection(erodedImage, input_image, x, y, &cellCount, isBlack);
 
         memcpy(binaryThres, erodedImage, sizeof(erodedImage));
     }
