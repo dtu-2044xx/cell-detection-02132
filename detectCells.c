@@ -68,9 +68,9 @@ int cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned cha
             
         }
         
-        if(isBlack && i < BMP_HEIGTH-2*detectSize) {
+        /*if(isBlack && i < BMP_HEIGTH-2*detectSize) {
            i = i + detectSize-4;
-        }
+        }*/
         
         
     }
