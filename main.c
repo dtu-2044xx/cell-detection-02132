@@ -25,6 +25,7 @@ int main(int argc, char** argv) {
     //Load image from file and save in input_image
     read_bitmap(argv[1], input_image);
     
+    //Make binaryThres from input_image based on whether the pixel is above or below the threshold
     binaryThresF(binaryThres, input_image);
 
     char path[15];
@@ -37,6 +38,7 @@ int main(int argc, char** argv) {
 
     char erosionHappened;
     ////start = clock();
+    //Erode binaryThres and save result af erodedImage
     while (erodeImage(binaryThres, erodedImage, erosionHappened)) {
         ////
         /*count = count+1;
@@ -44,9 +46,10 @@ int main(int argc, char** argv) {
         printf("%d", count);
         TwoToThree(erodedImage, output_image);
         write_bitmap(output_image, path);*/ 
-
+        //Delete detected cells on erodedImage and make crosses for detected cells on input_image
         cellDetection(erodedImage, input_image, x, y, &cellCount, isBlack);
-
+        
+        //Make binaryThres into erodedImage to not erode same image over and over again
         memcpy(binaryThres, erodedImage, sizeof(erodedImage));
     }
 
@@ -54,9 +57,11 @@ int main(int argc, char** argv) {
     ////cpu_time_used = end - start;
     
     ////printf("Total time: %f ms\n", cpu_time_used * 1000.0 /CLOCKS_PER_SEC);
+    
     ////Not sure whether or not to delete line below
     printf("%d", cellCount); 
     
+    //Save input_image as 'output.bmp'
     write_bitmap(input_image, "output.bmp");
 
     return 0;
