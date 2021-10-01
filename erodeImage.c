@@ -2,6 +2,7 @@
 #include "cbmp.h"
 #include <string.h>
 
+//If a white pixel has a black one to its left or right or right above or below, make it black and make erosionHappened = 1
 char erodeImage(unsigned char binaryThres[BMP_HEIGTH][BMP_WIDTH], unsigned char eroded[BMP_HEIGTH][BMP_WIDTH], char erosionHappened) {
 
     erosionHappened = 0;
