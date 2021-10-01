@@ -4,7 +4,7 @@
 #include "detectCells.h"
 #include "erodeImage.h"
 #include "cbmp.h"
-////#include "2dTo3D.h"
+////#include "2dTo3D.h"////if deleting this line, delete the files as well
 ////#include <time.h>
 #include <string.h>
 
@@ -38,7 +38,7 @@ int main(int argc, char** argv) {
 
     char erosionHappened;
     ////start = clock();
-    //Erode binaryThres and save result af erodedImage
+    //Erode binaryThres and save result as erodedImage
     while (erodeImage(binaryThres, erodedImage, erosionHappened)) {
         ////
         /*count = count+1;
