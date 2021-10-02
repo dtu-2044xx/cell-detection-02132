@@ -13,14 +13,14 @@ void binaryThresF(unsigned char binaryThres[BMP_WIDTH][BMP_HEIGTH], unsigned cha
     float Wb=0, Wf=0, ub=0, uf=0, var=0, maxVar=0;
     unsigned int WbSum = 0, WfSum = 0, ubSum = 0, ufSum = 0;
     unsigned char threshold=0;
+    unsigned char greayscale[950][950];
     unsigned int* histogram = (unsigned int*) calloc(256, sizeof(unsigned int));
-    unsigned char* greayscale = (unsigned char*) malloc((950*950)*sizeof(unsigned char));
 
     //Make the original image grayscale, and creating histogram for Otsu's method.
     for (int i=0; i<BMP_HEIGTH; i++) {
         for (int j=0; j<BMP_WIDTH; j++) {
-            greayscale[i*950+j] = ((input_image[i][j][0] + input_image[i][j][1] + input_image[i][j][2])>>2);
-            int value = greayscale[i*950+j];
+            greayscale[i][j] = ((input_image[i][j][0] + input_image[i][j][1] + input_image[i][j][2])>>2);
+            int value = greayscale[i][j];
             histogram[value]++;
         }
     }
@@ -58,12 +58,11 @@ void binaryThresF(unsigned char binaryThres[BMP_WIDTH][BMP_HEIGTH], unsigned cha
     //Use the threshold from Otsu to create the binary image.
     for (int i=0; i<BMP_HEIGTH; i++) {
         for (int j=0; j<BMP_WIDTH; j++) {
-            if (greayscale[i*950+j] > threshold) {
+            if (greayscale[i][j] > threshold) {
                 binaryThres[i][j] = 255;
             } else {
                 binaryThres[i][j] = 0;
             }
         }
     }
-    free(greayscale);
 }
