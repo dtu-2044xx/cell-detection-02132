@@ -1,11 +1,10 @@
 #include "detectCells.h"
 #include "cbmp.h"
-#include <stdio.h>
 
 #define detectSize 14
 #define cross 10
 
-int cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned char OGImage[BMP_HEIGTH][BMP_WIDTH][BMP_CHANNELS], int x, int y, unsigned short int* cellCount, char isBlack) {
+void cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned char OGImage[BMP_HEIGTH][BMP_WIDTH][BMP_CHANNELS], char x, char y, unsigned short int* cellCount, char isBlack) {
 
     for (int i=0; i<BMP_HEIGTH-detectSize; i++){
         isBlack = 1;
@@ -71,5 +70,4 @@ int cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned cha
         
         
     }
-    return 0;
 }
