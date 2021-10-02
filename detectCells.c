@@ -72,12 +72,6 @@ int cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned cha
             
         }
         
-        if(isBlack && i < BMP_HEIGTH-2*detectSize) {
-           i = i + detectSize-4;
-        }
-        
-        
     }
-   // printf("\tfound %d cells\n", cellCount);
     return cellCount;
 }
