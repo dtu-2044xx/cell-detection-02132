@@ -4,13 +4,12 @@
 #define detectSize 14
 #define cross 10
 
-void cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned char OGImage[BMP_HEIGTH][BMP_WIDTH][BMP_CHANNELS], char x, char y, unsigned short int* cellCount, char isBlack) {
+void cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned char OGImage[BMP_HEIGTH][BMP_WIDTH][BMP_CHANNELS], char x, char y, unsigned short int* cellCount, char isBlack, char clearFrame, char cellDetected) {
 
     for (int i=0; i<BMP_HEIGTH-detectSize; i++){
         isBlack = 1;
         for (int j=0 ; j<BMP_WIDTH-detectSize; j++){
-            ////Why is clearFrame initialized here when isBlack isn't?
-            int clearFrame = 1;
+            clearFrame = 1;
             for (y=0; y<detectSize; (0<x && x<detectSize-1) ? y+=detectSize-1 : y++){
                 for (x=0; x<detectSize; (0<y && y<detectSize-1) ? x+=detectSize-1 : x++){
 
@@ -23,8 +22,7 @@ void cellDetection(unsigned char erodedImage[BMP_HEIGTH][BMP_WIDTH], unsigned ch
             }
             //The entire exclusion frame is black, so check if there is a cell in the detection area
             if (clearFrame){
-                ////same as 13, Why is cellDetected initialized here when isBlack isn't?
-                char cellDetected = 0;
+                cellDetected = 0;
                 for (y=1; y<detectSize-1; y++){
                     for(x=1; x<detectSize-1; x++){
                         //A cell is found within the detection area, so mark a cross on the original image (called input_image in main.c)

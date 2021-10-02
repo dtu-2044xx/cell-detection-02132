@@ -27,13 +27,13 @@ int main(int argc, char** argv) {
     unsigned short int cellCount = 0;
 
     // Variables used in cellDetection() and erodeImage() are allocated here, rather than allocated multiple time in the upcoming while loop.
-    unsigned char x = 0, y = 0, isBlack, erosionHappened;
+    unsigned char x = 0, y = 0, isBlack, clearFrame, cellDetected, erosionHappened;
 
     //Erode binaryThres and save result as erodedImage
     while (erodeImage(binaryThres, erodedImage, erosionHappened)) {
 
         //Delete detected cells on erodedImage and make crosses for detected cells on input_image
-        cellDetection(erodedImage, input_image, x, y, &cellCount, isBlack);
+        cellDetection(erodedImage, input_image, x, y, &cellCount, isBlack, clearFrame, cellDetected);
         
         //Make binaryThres into erodedImage to not erode same image over and over again
         memcpy(binaryThres, erodedImage, sizeof(erodedImage));
