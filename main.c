@@ -37,9 +37,6 @@ int main(int argc, char** argv) {
     char isBlack;
 
     char erosionHappened;
-    while (erodeImage(binaryThres, erodedImage, erosionHappened)) {
-
-    char erosionHappened;
     ////start = clock();
     //Erode binaryThres and save result as erodedImage
     while (erodeImage(binaryThres, erodedImage, erosionHappened)) {
@@ -62,7 +59,7 @@ int main(int argc, char** argv) {
     ////printf("Total time: %f ms\n", cpu_time_used * 1000.0 /CLOCKS_PER_SEC);
     
     ////Not sure whether or not to delete line below
-    printf("%d", cellCount); 
+    printf("%d cells were detected.\n", cellCount); 
     
     //Save input_image as 'output.bmp'
     write_bitmap(input_image, "output.bmp");
