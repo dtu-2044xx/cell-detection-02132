@@ -7,10 +7,6 @@
 #define maxIntensity 256
 #define totalPixels BMP_WIDTH*BMP_HEIGTH
 
-int bitAvg(int x, int y, int z) {
-    return (x+y+z)>>2;
-}
-//Converts the array input_image into an array of only black/white (values of 255 or 0)
 void binaryThresF(unsigned char binaryThres[BMP_WIDTH][BMP_HEIGTH], unsigned char input_image[BMP_WIDTH][BMP_WIDTH][BMP_CHANNELS]) {
 
     float Wb=0, Wf=0, ub=0, uf=0, var=0, maxVar=0;
@@ -23,7 +19,7 @@ void binaryThresF(unsigned char binaryThres[BMP_WIDTH][BMP_HEIGTH], unsigned cha
     //Make the array greayscale. Contains a value of 0 to 255 for every pixel
     for (int i=0; i<BMP_HEIGTH; i++) {
         for (int j=0; j<BMP_WIDTH; j++) {
-            greayscale[i*950+j] = bitAvg(input_image[i][j][0] , input_image[i][j][1] , input_image[i][j][2]);
+            greayscale[i*950+j] = ((input_image[i][j][0] + input_image[i][j][1] + input_image[i][j][2])>>2);
             int value = greayscale[i*950+j];
             histogram[value]++;
         }

@@ -37,6 +37,9 @@ int main(int argc, char** argv) {
     char isBlack;
 
     char erosionHappened;
+    while (erodeImage(binaryThres, erodedImage, erosionHappened)) {
+
+    char erosionHappened;
     ////start = clock();
     //Erode binaryThres and save result as erodedImage
     while (erodeImage(binaryThres, erodedImage, erosionHappened)) {
