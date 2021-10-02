@@ -4,14 +4,14 @@
 #include <math.h>
 #include "cbmp.h"
 
-#define maxIntensity 255
+#define maxIntensity 256
 #define totalPixels BMP_WIDTH*BMP_HEIGTH
 
 void binaryThresF(unsigned char binaryThres[BMP_WIDTH][BMP_HEIGTH], unsigned char input_image[BMP_WIDTH][BMP_WIDTH][BMP_CHANNELS]) {
 
     float Wb=0, Wf=0, ub=0, uf=0, var=0, maxVar=0;
     unsigned char threshold=0;
-    unsigned long int* histogram = (unsigned long int*) calloc(255, sizeof(unsigned long int));
+    unsigned long int* histogram = (unsigned long int*) calloc(256, sizeof(unsigned long int));
     unsigned char* greayscale = (unsigned char*) malloc((950*950)*sizeof(unsigned char));
     unsigned long int WbSum = 0, WfSum = 0, ubSum = 0, ufSum = 0;
 
